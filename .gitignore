@@ -1,0 +1,7 @@
+bin/
+obj/
+build/
+out/
+*.user
+.vs/
+.DS_Store

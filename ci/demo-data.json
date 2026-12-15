@@ -1,0 +1,20 @@
+{
+  "reminders": [
+    { "id": "d1", "message": "Start wrapping up", "time": "16:00", "repeat": "weekly", "date": "2026-12-01", "days": [1], "dayOfMonth": 1, "style": { "bg": "#FF7A1A", "fg": "#FFFFFF", "size": "l" }, "createdAt": 1764547200000 },
+    { "id": "d2", "message": "Start wrapping up", "time": "17:00", "repeat": "weekly", "date": "2026-12-01", "days": [2], "dayOfMonth": 1, "style": { "bg": "#FF7A1A", "fg": "#FFFFFF", "size": "l" }, "createdAt": 1764547200000 },
+    { "id": "d3", "message": "Start wrapping up", "time": "18:00", "repeat": "weekly", "date": "2026-12-01", "days": [3], "dayOfMonth": 1, "style": { "bg": "#FF7A1A", "fg": "#FFFFFF", "size": "l" }, "createdAt": 1764547200000 },
+    { "id": "d4", "message": "Stand up, stretch and drink some water", "time": "11:00", "repeat": "daily", "date": "2026-12-01", "days": [], "dayOfMonth": 1, "style": { "bg": "#12A594", "fg": "#FFFFFF", "size": "m" }, "createdAt": 1764547200000 },
+    { "id": "d5", "message": "Team meeting in 5 minutes", "time": "09:25", "repeat": "weekly", "date": "2026-12-01", "days": [1, 4], "dayOfMonth": 1, "style": { "bg": "#0090FF", "fg": "#FFFFFF", "size": "l" }, "createdAt": 1764547200000 },
+    { "id": "d6", "message": "Take out the trash", "time": "20:00", "repeat": "weekly", "date": "2026-12-01", "days": [2], "dayOfMonth": 1, "style": { "bg": "#1F2937", "fg": "#FFE066", "size": "l" }, "createdAt": 1764547200000 },
+    { "id": "d7", "message": "Lunch break!", "time": "12:30", "repeat": "weekly", "date": "2026-12-01", "days": [1, 2, 3, 4, 5], "dayOfMonth": 1, "style": { "bg": "#30A46C", "fg": "#FFFFFF", "size": "m" }, "createdAt": 1764547200000 },
+    { "id": "d8", "message": "Call Mom", "time": "19:00", "repeat": "once", "date": "2026-12-18", "days": [5], "dayOfMonth": 18, "style": { "bg": "#E93D82", "fg": "#FFFFFF", "size": "xl" }, "createdAt": 1764547200000 },
+    { "id": "d9", "message": "Pick up the cake", "time": "10:00", "repeat": "once", "date": "2026-12-24", "days": [4], "dayOfMonth": 24, "style": { "bg": "#FFC53D", "fg": "#111827", "size": "l" }, "createdAt": 1764547200000 },
+    { "id": "d10", "message": "Pay rent", "time": "09:00", "repeat": "monthly", "date": "2026-12-01", "days": [], "dayOfMonth": 1, "style": { "bg": "#E5484D", "fg": "#FFFFFF", "size": "l" }, "createdAt": 1764547200000 }
+  ],
+  "templates": [
+    { "id": "t1", "name": "Wrap up", "message": "Time to wrap up!", "style": { "bg": "#FF7A1A", "fg": "#FFFFFF", "size": "l" } },
+    { "id": "t2", "name": "Take a break", "message": "Stand up, stretch and drink some water", "style": { "bg": "#12A594", "fg": "#FFFFFF", "size": "m" } },
+    { "id": "t3", "name": "Chores", "message": "Take out the trash", "style": { "bg": "#1F2937", "fg": "#FFE066", "size": "l" } }
+  ],
+  "settings": { "sound": true, "allScreens": true, "autoCloseMinutes": 60, "welcomeDismissed": true, "trayTipShown": false }
+}

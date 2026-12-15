@@ -1,0 +1,82 @@
+# Builds GhostPop on a real Windows machine, packages GhostPop-Setup.exe, installs it,
+# runs the end-to-end self-test (with screenshots) and publishes everything to the
+# `ci-output` branch.
+name: Build Windows app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'ci/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build GhostPop.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          dotnet build src/GhostPop/GhostPop.csproj -c Release -o build/app -nologo 2>&1 | Tee-Object -FilePath out/build-log.txt
+          if ($LASTEXITCODE -ne 0) { throw "build failed" }
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Host }
+          & $iscc "/DAppDir=$PWD\build\app" "/O$PWD\out" src\installer\GhostPop.iss 2>&1 | Tee-Object -FilePath out/installer-log.txt
+          if ($LASTEXITCODE -ne 0) { throw "installer build failed" }
+
+      - name: Install and run the self-test
+        shell: pwsh
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Could not change resolution" }
+          $setup = Start-Process -FilePath out\GhostPop-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait
+          Write-Host "Installer exit code: $($setup.ExitCode)"
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\GhostPop\GhostPop.exe'
+          if (-not (Test-Path $exe)) { throw "GhostPop.exe was not installed" }
+          Get-ChildItem (Split-Path $exe) -Recurse | ForEach-Object { "{0,10}  {1}" -f $_.Length, $_.FullName } | Tee-Object -FilePath out/installed-files.txt
+          reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v GhostPop | Tee-Object -FilePath out/startup-entry.txt
+          $data = Join-Path $env:RUNNER_TEMP 'ghostdata'
+          New-Item -ItemType Directory -Force $data | Out-Null
+          Copy-Item ci\demo-data.json (Join-Path $data 'data.json')
+          $env:GHOSTPOP_DATA_DIR = $data
+          $shots = Join-Path $PWD 'out\selftest'
+          $p = Start-Process -FilePath $exe -ArgumentList '--selftest', "`"$shots`"" -PassThru
+          if (-not $p.WaitForExit(540000)) { $p.Kill(); throw "self-test timed out" }
+          $result = Join-Path $shots 'result.txt'
+          if (-not (Test-Path $result)) { throw "self-test wrote no result" }
+          Get-Content $result
+          if (-not (Select-String -Path $result -Pattern '^PASS' -Quiet)) { throw "self-test failed" }
+
+      - name: Publish results to the ci-output branch
+        if: always()
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'publish'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          if (Test-Path out) { Copy-Item out\* $dest -Recurse -Force }
+          "${{ github.sha }}" | Set-Content (Join-Path $dest 'source-commit.txt')
+          Set-Location $dest
+          git init -q -b ci-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Windows build of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-output
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ghostpop-windows
+          path: out
