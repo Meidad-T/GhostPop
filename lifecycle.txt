@@ -1,0 +1,5 @@
+info  GhostPop processes after the installer finished: 1
+ok  only one copy runs at a time
+ok  installing over a running copy works
+ok  --quit stops it
+ok  uninstall removes the app and its startup entry

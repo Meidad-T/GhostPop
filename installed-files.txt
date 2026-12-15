@@ -1,0 +1,17 @@
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes
+    249344  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\GhostPop.exe
+       176  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\GhostPop.exe.config
+    603712  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\Microsoft.Web.WebView2.Core.dll
+     38488  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\Microsoft.Web.WebView2.WinForms.dll
+     83008  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\Microsoft.Web.WebView2.Wpf.dll
+      7392  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\unins000.dat
+   4395814  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\unins000.exe
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-arm64
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-x64
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-x86
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-arm64\native
+    139856  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-arm64\native\WebView2Loader.dll
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-x64\native
+    165968  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-x64\native\WebView2Loader.dll
+         1  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-x86\native
+    116288  C:\Users\runneradmin\AppData\Local\Programs\GhostPop\runtimes\win-x86\native\WebView2Loader.dll

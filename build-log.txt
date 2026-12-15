@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored D:\a\GhostPop\GhostPop\src\GhostPop\GhostPop.csproj (in 4.45 sec).
+  GhostPop -> D:\a\GhostPop\GhostPop\build\app\GhostPop.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.16

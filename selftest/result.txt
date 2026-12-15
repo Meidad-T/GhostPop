@@ -1,0 +1,37 @@
+PASS
+23:26:34.102  GhostPop 1.0.0 self-test on Microsoft Windows NT 10.0.20348.0, .NET 4.0.30319.42000
+23:26:34.133  Screens: 1920x1080 @96dpi
+23:26:34.884  ok    loaded D:\a\_temp\ghostdata\data.json (10 reminders, 3 templates)
+23:26:34.884  ok    weekly reminder happens on its weekday
+23:26:34.884  ok    weekly reminder skips other weekdays
+23:26:34.884  ok    weekly reminder doesn't start before its start date
+23:26:34.884  ok    fires exactly at 16:00:00
+23:26:34.884  ok    fires only once per occurrence
+23:26:34.884  ok    monthly on the 31st uses the last day of short months
+23:26:34.884  ok    one-time reminder only on its date
+23:26:34.884  ok    daily reminder every day from its start
+23:26:34.915  ok    data survives save + load
+23:26:34.915  ok    UI save message converts to reminders
+23:26:42.105  ok    UI loaded in WebView2 and rendered
+23:26:43.667  saved ui-1-week.png
+23:26:44.427  saved ui-2-calendar.png
+23:26:45.193  saved ui-3-calendar-day.png
+23:26:45.941  saved ui-4-templates.png
+23:26:46.758  saved ui-5-edit-reminder.png
+23:26:47.539  saved ui-6-new-reminder.png
+23:26:48.304  saved ui-7-settings.png
+23:26:48.306  ok    UI shows all reminders (10 of 10)
+23:26:49.321  ok    saving in the UI updates the app
+23:26:49.321  ok    saved reminder is written to data.json
+23:26:49.364  saved ui-8-after-save.png
+23:26:50.658  ok    one pop-up per screen (1)
+23:26:50.658  ok    pop-up is visible and always on top
+23:26:50.720  saved popup-1-on-top-of-app.png
+23:26:51.034  ok    pop-up can't be closed except with its button
+23:26:51.361  ok    "OK, got it" closes it on every screen
+23:26:52.347  saved popup-2-xl-test.png
+23:26:53.346  saved popup-3-long-text.png
+23:26:53.358  waiting for the reminder scheduled at 23:28:00 ...
+23:28:00.760  ok    scheduled reminder popped up on time (0.76 s after 23:28:00)
+23:28:01.724  saved popup-4-scheduled.png
+23:28:01.737  ok    no JavaScript errors

@@ -1,0 +1,84 @@
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Parsing [Setup] section, line 34
+Parsing [Setup] section, line 35
+Parsing [Setup] section, line 36
+Parsing [Setup] section, line 37
+Parsing [Setup] section, line 38
+Reading file (WizardImageFile)
+   Reading file: D:\a\GhostPop\GhostPop\src\installer\wizard-100.bmp
+   Reading file: D:\a\GhostPop\GhostPop\src\installer\wizard-200.bmp
+Reading file (WizardSmallImageFile)
+   Reading file: D:\a\GhostPop\GhostPop\src\installer\wizard-small-100.bmp
+   Reading file: D:\a\GhostPop\GhostPop\src\installer\wizard-small-200.bmp
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 41
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 41
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Icons] section, line 55
+Parsing [Icons] section, line 56
+Parsing [Registry] section, line 59
+Parsing [UninstallDelete] section, line 67
+Parsing [Run] section, line 63
+Parsing [Run] section, line 64
+Parsing [Files] section, line 52
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\a\GhostPop\GhostPop\build\app\GhostPop.exe
+   Compressing: D:\a\GhostPop\GhostPop\build\app\GhostPop.exe.config
+   Compressing: D:\a\GhostPop\GhostPop\build\app\Microsoft.Web.WebView2.Core.dll
+   Compressing: D:\a\GhostPop\GhostPop\build\app\Microsoft.Web.WebView2.WinForms.dll
+   Compressing: D:\a\GhostPop\GhostPop\build\app\Microsoft.Web.WebView2.Wpf.dll
+   Compressing: D:\a\GhostPop\GhostPop\build\app\runtimes\win-arm64\native\WebView2Loader.dll
+   Compressing: D:\a\GhostPop\GhostPop\build\app\runtimes\win-x64\native\WebView2Loader.dll
+   Compressing: D:\a\GhostPop\GhostPop\build\app\runtimes\win-x86\native\WebView2Loader.dll
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (1.750 sec). Resulting Setup program filename is:
+D:\a\GhostPop\GhostPop\out\GhostPop-Setup.exe
