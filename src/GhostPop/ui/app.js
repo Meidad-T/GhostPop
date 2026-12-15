@@ -499,13 +499,16 @@
 
   function newReminderDraft(preset) {
     preset = preset || {};
-    const date = preset.date || todayYmd();
-    const dd = parseYmd(date);
+    let date = preset.date || todayYmd();
     let time = preset.time;
     if (!time) {
+      // Default to the next full hour (which is tomorrow after 11 PM).
       const n = new Date();
-      time = `${pad2((n.getHours() + 1) % 24)}:00`;
+      const next = new Date(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours() + 1, 0);
+      time = `${pad2(next.getHours())}:00`;
+      if (!preset.date) date = ymd(next);
     }
+    const dd = parseYmd(date);
     return {
       id: null, message: '', time, repeat: preset.repeat || (ui.view === 'calendar' ? 'once' : 'weekly'), date,
       days: preset.days || [dd.getDay()], dayOfMonth: dd.getDate(), style: clone(DEFAULT_STYLE), createdAt: null
@@ -940,7 +943,7 @@
     if (todayYmd() !== ui.lastDay) { ui.lastDay = todayYmd(); render(); return; }
     const nl = $('#nowLine');
     if (nl) nl.style.top = nowTop().toFixed(1) + 'px';
-    if (!modals.length || !$('#side .side-list:hover')) renderSide();
+    if (!$('#side:hover')) renderSide(); // don't redraw under the user's mouse
   }
 
   // ---------------------------------------------------------------- start

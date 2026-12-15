@@ -59,6 +59,53 @@ jobs:
           Get-Content $result
           if (-not (Select-String -Path $result -Pattern '^PASS' -Quiet)) { throw "self-test failed" }
 
+      - name: Check install, upgrade, single instance, quit and uninstall
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Snap($path) {
+            $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
+            $bmp.Save($path); $g.Dispose(); $bmp.Dispose()
+          }
+          function GhostCount { @(Get-Process -Name GhostPop -ErrorAction SilentlyContinue).Count }
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\GhostPop\GhostPop.exe'
+
+          # What a person sees when they double-click the installer
+          Start-Process out\GhostPop-Setup.exe | Out-Null
+          Start-Sleep 6
+          Snap out\installer-welcome.png
+          Get-Process | Where-Object { $_.ProcessName -like 'GhostPop-Setup*' } | Stop-Process -Force
+          Start-Sleep 2
+
+          Start-Process $exe -ArgumentList '--background' | Out-Null
+          Start-Sleep 4
+          if ((GhostCount) -ne 1) { throw "background start failed" }
+          Start-Process $exe -ArgumentList '--background' -Wait
+          Start-Sleep 2
+          if ((GhostCount) -ne 1) { throw "a second copy kept running: $(GhostCount)" }
+          "ok  only one copy runs at a time" | Tee-Object -FilePath out/lifecycle.txt -Append
+
+          Start-Process out\GhostPop-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          if (-not (Test-Path $exe)) { throw "upgrade removed the app" }
+          "ok  installing over a running copy works" | Tee-Object -FilePath out/lifecycle.txt -Append
+
+          Start-Process $exe -ArgumentList '--background' | Out-Null
+          Start-Sleep 4
+          Start-Process $exe -ArgumentList '--quit' -Wait
+          Start-Sleep 3
+          if ((GhostCount) -ne 0) { throw "--quit did not stop GhostPop" }
+          "ok  --quit stops it" | Tee-Object -FilePath out/lifecycle.txt -Append
+
+          Start-Process (Join-Path (Split-Path $exe) 'unins000.exe') -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          Start-Sleep 8
+          if (Test-Path $exe) { throw "uninstall left GhostPop.exe behind" }
+          $run = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name GhostPop -ErrorAction SilentlyContinue
+          if ($run) { throw "uninstall left the startup entry" }
+          "ok  uninstall removes the app and its startup entry" | Tee-Object -FilePath out/lifecycle.txt -Append
+
       - name: Publish results to the ci-output branch
         if: always()
         shell: pwsh
