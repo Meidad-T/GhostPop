@@ -73,12 +73,22 @@ jobs:
           function GhostCount { @(Get-Process -Name GhostPop -ErrorAction SilentlyContinue).Count }
           $exe = Join-Path $env:LOCALAPPDATA 'Programs\GhostPop\GhostPop.exe'
 
-          # What a person sees when they double-click the installer
+          # Click through the installer like a person would: Welcome -> Install -> Finish (opens GhostPop)
+          $ws = New-Object -ComObject WScript.Shell
           Start-Process out\GhostPop-Setup.exe | Out-Null
           Start-Sleep 6
-          Snap out\installer-welcome.png
-          Get-Process | Where-Object { $_.ProcessName -like 'GhostPop-Setup*' } | Stop-Process -Force
-          Start-Sleep 2
+          Snap out\installer-1-welcome.png
+          $null = $ws.AppActivate('Setup - GhostPop'); Start-Sleep 1; $ws.SendKeys('{ENTER}')
+          Start-Sleep 10
+          Snap out\installer-2-finished.png
+          $null = $ws.AppActivate('Setup - GhostPop'); Start-Sleep 1; $ws.SendKeys('{ENTER}')
+          Start-Sleep 10
+          Snap out\installer-3-app-opened.png
+          Get-Process | Where-Object { $_.ProcessName -like 'GhostPop-Setup*' } | Stop-Process -Force -ErrorAction SilentlyContinue
+          "info  GhostPop processes after the installer finished: $(GhostCount)" | Tee-Object -FilePath out/lifecycle.txt -Append
+          Start-Process $exe -ArgumentList '--quit' -Wait
+          Start-Sleep 3
+          Get-Process -Name GhostPop -ErrorAction SilentlyContinue | Stop-Process -Force
 
           Start-Process $exe -ArgumentList '--background' | Out-Null
           Start-Sleep 4

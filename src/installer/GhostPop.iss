@@ -42,7 +42,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 WelcomeLabel1=Welcome to GhostPop
-WelcomeLabel2=GhostPop shows big reminder pop-ups on top of everything, at the exact time you choose.%n%nIt starts by itself with Windows and waits quietly next to the clock, so your reminders work even when its window is closed.%n%nClick Install to set it up. It only takes a few seconds.
+WelcomeLabel2=GhostPop shows big reminder pop-ups on top of everything, at the exact time you choose.%n%nIt starts by itself with Windows and waits quietly next to the clock, so your reminders work even when its window is closed.%n%nSetup only takes a few seconds.
+ClickNext=Click Install to continue, or Cancel to exit Setup.
 FinishedHeadingLabel=GhostPop is ready!
 FinishedLabelNoIcons=GhostPop is installed.
 FinishedLabel=GhostPop is installed. You'll find it on your desktop and in the Start menu.
@@ -78,6 +79,13 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   StopGhostPop();
   Result := '';
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  // All pages between Welcome and installing are skipped, so the Welcome button starts the install.
+  if CurPageID = wpWelcome then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall);
 end;
 
 function InitializeUninstall(): Boolean;
